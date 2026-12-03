@@ -1,0 +1,17 @@
+# LOKALITA;id;nazov;popis
+# PRECHOD;odkial;kam;TYP   (TYP: VOLNY alebo ZAMKNUTY)
+LOKALITA;izba;Izba 315;Tvoja izba. Neustlaná posteľ, stôl a dvere na chodbu.
+LOKALITA;kupelna;Kúpeľňa;Malá kúpeľňa so sprchou a zrkadlom.
+LOKALITA;chodba;Chodba;Chodba na 3. poschodí. Na konci sú schody dole k vrátnici.
+LOKALITA;izba314;Izba 314;Zatemnená izba, na stole krabice od pizze.
+LOKALITA;vratnica;Vrátnica;Hala na prízemí. Za okienkom sedí vrátnička, pri východe je turniket.
+LOKALITA;von;Vonku;Si vonku a skúšku stihneš. VÝHRA!
+PRECHOD;izba;kupelna;VOLNY
+PRECHOD;kupelna;izba;VOLNY
+PRECHOD;izba;chodba;ZAMKNUTY
+PRECHOD;chodba;izba;ZAMKNUTY
+PRECHOD;chodba;izba314;VOLNY
+PRECHOD;izba314;chodba;VOLNY
+PRECHOD;chodba;vratnica;VOLNY
+PRECHOD;vratnica;chodba;VOLNY
+PRECHOD;vratnica;von;ZAMKNUTY
