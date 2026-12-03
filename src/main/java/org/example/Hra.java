@@ -8,6 +8,8 @@ public class Hra {
     //ARTEM
     enum TypPrechodu { VOLNY, ZAMKNUTY }
 
+    static final String START = "izba";
+
     static class ExceptionChyba extends Exception {
         ExceptionChyba(String sprava) { super(sprava); }
     }
