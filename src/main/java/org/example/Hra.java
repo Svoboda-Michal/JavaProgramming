@@ -5,6 +5,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 public class Hra {
+    //ARTEM
+    enum TypPrechodu { VOLNY, ZAMKNUTY }
 
     static class ExceptionChyba extends Exception {
         ExceptionChyba(String sprava) { super(sprava); }
