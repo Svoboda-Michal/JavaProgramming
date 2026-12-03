@@ -15,6 +15,26 @@ public class Hra {
     static Map<String, String[]> lokality = new HashMap<>();
     static Map<String, Map<String, TypPrechodu>> vychody = new HashMap<>();
 
+    static void nacitaj(String subor) throws ExceptionChyba {
+        try (BufferedReader r = new BufferedReader(new FileReader(subor, StandardCharsets.UTF_8))) {
+            String riadok;
+            while ((riadok = r.readLine()) != null) {
+                if (riadok.isBlank() || riadok.startsWith("#")) continue;
+                String[] p = riadok.split(";");
+                if (p[0].equals("LOKALITA")) {
+                    lokality.put(p[1], new String[]{p[2], p[3]});
+                    vychody.put(p[1], new LinkedHashMap<>());
+                } else {
+                    vychody.get(p[1]).put(p[2], TypPrechodu.valueOf(p[3]));
+                }
+            }
+        } catch (IOException e) {
+            throw new ExceptionChyba("Súbor " + subor + " sa nepodarilo prečítať.");
+        } catch (RuntimeException e) {
+            throw new ExceptionChyba("Súbor " + subor + " má chybu vo formáte.");
+        }
+    }
+
     static List<String> otvorene(String kde) {
         List<String> ciele = new ArrayList<>(vychody.get(kde).keySet());
         Iterator<String> it = ciele.iterator();
