@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 public class Hra {
+    static final String START = "izba";
 
     static class ExceptionChyba extends Exception {
         ExceptionChyba(String sprava) { super(sprava); }
@@ -34,7 +35,7 @@ public class Hra {
             System.out.println(e.getMessage());
             return;
         }
-        String kde = "izba";
+        String kde = START;
         System.out.println("ÚTEK Z KOLEJE\nDostaň sa von! (príkazy: chod, odomkni, pomoc, koniec)");
         vypis(kde);
         Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
