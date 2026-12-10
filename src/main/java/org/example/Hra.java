@@ -17,7 +17,14 @@ public class Hra {
     static Map<String, String[]> lokality = new HashMap<>();
     static Map<String, Map<String, TypPrechodu>> vychody = new HashMap<>();
 
+    private record Predmet(String nazov, String popis, boolean zobratelny) {}
+
+    private static final Map<String, Predmet> predmety = new HashMap<>();
+    private static final Map<String, String> kdeJePredmet = new LinkedHashMap<>();
+
     static void nacitaj(String subor) throws ExceptionChyba {
+        predmety.clear();
+        kdeJePredmet.clear();
         try (BufferedReader r = new BufferedReader(new FileReader(subor, StandardCharsets.UTF_8))) {
             String riadok;
             while ((riadok = r.readLine()) != null) {
@@ -26,8 +33,18 @@ public class Hra {
                 if (p[0].equals("LOKALITA")) {
                     lokality.put(p[1], new String[]{p[2], p[3]});
                     vychody.put(p[1], new LinkedHashMap<>());
-                } else {
+                } else if (p[0].equals("PRECHOD")) {
                     vychody.get(p[1]).put(p[2], TypPrechodu.valueOf(p[3]));
+                } else if (p[0].equals("PREDMET")) {
+                    boolean zobratelny = switch (p[5]) {
+                        case "ANO" -> true;
+                        case "NIE" -> false;
+                        default -> throw new IllegalArgumentException();
+                    };
+                    predmety.put(p[1], new Predmet(p[2], p[3], zobratelny));
+                    kdeJePredmet.put(p[1], p[4]);
+                } else {
+                    throw new IllegalArgumentException();
                 }
             }
         } catch (IOException e) {
@@ -48,7 +65,20 @@ public class Hra {
 
     static void vypis(String kde) {
         System.out.println("\n" + lokality.get(kde)[0].toUpperCase() + "\n" + lokality.get(kde)[1]);
+        String nazvy = nazvyZobratelnychPredmetov(kde);
+        if (!nazvy.isEmpty()) System.out.println("Predmety: " + nazvy);
         System.out.println("Východy: " + String.join(", ", otvorene(kde)));
+    }
+
+    private static String nazvyZobratelnychPredmetov(String kde) {
+        StringJoiner nazvy = new StringJoiner(", ");
+        for (var zaznam : kdeJePredmet.entrySet()) {
+            if (kde.equals(zaznam.getValue())) {
+                Predmet predmet = predmety.get(zaznam.getKey());
+                if (predmet.zobratelny()) nazvy.add(predmet.nazov());
+            }
+        }
+        return nazvy.toString();
     }
 
     public static void main(String[] args) {
