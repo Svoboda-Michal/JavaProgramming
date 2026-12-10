@@ -66,6 +66,9 @@ public class Postavy {
         if (postava[7].equals("VYMENA") && postavyPoVymene.contains(arg)) {
             return postava[2] + ": " + postava[9];
         }
+        if ("INVENTAR".equals(kdeJePredmet.get(postava[7]))) {
+            return postava[2] + ": " + postava[9];
+        }
         return postava[2] + ": " + postava[8];
     }
 
