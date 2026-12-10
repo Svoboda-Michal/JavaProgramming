@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.postavy.Postavy;
+
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -22,8 +24,10 @@ public class Hra {
 
     private static final Map<String, Predmet> predmety = new HashMap<>();
     private static final Map<String, String> kdeJePredmet = new LinkedHashMap<>();
+    static final Postavy postavy = new Postavy(kdeJePredmet);
 
     static void nacitaj(String subor) throws ExceptionChyba {
+        postavy.vymaz();
         predmety.clear();
         kdeJePredmet.clear();
         try (BufferedReader r = new BufferedReader(new FileReader(subor, StandardCharsets.UTF_8))) {
@@ -36,6 +40,8 @@ public class Hra {
                     vychody.put(p[1], new LinkedHashMap<>());
                 } else if (p[0].equals("PRECHOD")) {
                     vychody.get(p[1]).put(p[2], TypPrechodu.valueOf(p[3]));
+                } else if (p[0].equals("POSTAVA")) {
+                    postavy.pridaj(p);
                 } else if (p[0].equals("PREDMET")) {
                     boolean zobratelny = switch (p[5]) {
                         case "ANO" -> true;
@@ -68,6 +74,8 @@ public class Hra {
         System.out.println("\n" + lokality.get(kde)[0].toUpperCase() + "\n" + lokality.get(kde)[1]);
         String nazvy = nazvyZobratelnychPredmetov(kde);
         if (!nazvy.isEmpty()) System.out.println("Predmety: " + nazvy);
+        String mena = postavy.mena(kde);
+        if (!mena.isEmpty()) System.out.println("Postavy: " + mena);
         System.out.println("Východy: " + String.join(", ", otvorene(kde)));
     }
 
@@ -140,7 +148,7 @@ public class Hra {
             String[] c = (sc.nextLine().trim().toLowerCase() + " ").split("\\s+", 2);
             String arg = c[1].trim();
             if (c[0].equals("koniec")) break;
-            else if (c[0].equals("pomoc")) System.out.println("Príkazy: chod <miesto>, odomkni <miesto>, pomoc, koniec");
+            else if (c[0].equals("pomoc")) System.out.println("Príkazy: chod <miesto>, odomkni <miesto>, hovor <postava>, daj <predmet> <postava>, pomoc, koniec");
             else if (c[0].equals("odomkni") && vychody.get(kde).containsKey(arg)) {
                 vychody.get(kde).put(arg, TypPrechodu.VOLNY);
                 vychody.get(arg).put(kde, TypPrechodu.VOLNY);
@@ -154,7 +162,9 @@ public class Hra {
                 } catch (ExceptionChyba e) {
                     System.out.println(e.getMessage());
                 }
-            } else if (c[0].equals("vezmi")) vezmi(kde, arg);
+            } else if (c[0].equals("hovor")) System.out.println(postavy.hovor(kde, arg));
+            else if (c[0].equals("daj")) System.out.println(postavy.daj(kde, arg));
+            else if (c[0].equals("vezmi")) vezmi(kde, arg);
             else if (c[0].equals("poloz")) poloz(kde, arg);
             else if (c[0].equals("inventar")) vypisInventar();
             else if (c[0].equals("preskumaj")) preskumaj(kde, arg);
