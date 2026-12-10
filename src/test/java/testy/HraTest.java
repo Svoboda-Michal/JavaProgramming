@@ -54,4 +54,22 @@ class HraTest {
         String text = hraj("chod von\nkoniec\n");
         assertTrue(text.contains("Tam sa odtiaľto nedostaneš."), "Hráč sa dostal na miesto bez prechodu. Výstup hry:\n" + text);
     }
+
+    @org.junit.jupiter.api.Test
+    void hovorSVratnickou() {
+        String text = hraj("odomkni chodba\nchod chodba\nchod vratnica\nhovor vratnicka\nkoniec\n");
+        assertTrue(text.contains("Bez kolejní karty ťa von nepustím."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void adamNieJeVIzbe() {
+        String text = hraj("hovor adam\nkoniec\n");
+        assertTrue(text.contains("Nikto taký tu nie je."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void hovorBezMena() {
+        String text = hraj("hovor\nkoniec\n");
+        assertTrue(text.contains("S kým mám hovoriť?"), text);
+    }
 }
