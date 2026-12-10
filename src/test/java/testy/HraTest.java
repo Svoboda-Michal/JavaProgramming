@@ -7,6 +7,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -31,6 +32,7 @@ class HraTest {
 
     // spustí hru so zadanými príkazmi a vráti všetko, čo hra vypísala
     String hraj(String prikazy) {
+        vystup.reset();
         System.setIn(new ByteArrayInputStream(prikazy.getBytes(StandardCharsets.UTF_8)));
         Hra.main(new String[0]);
         return vystup.toString(StandardCharsets.UTF_8);
@@ -71,5 +73,78 @@ class HraTest {
     void hovorBezMena() {
         String text = hraj("hovor\nkoniec\n");
         assertTrue(text.contains("S kým mám hovoriť?"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void vezmeEnergetakDoInventara() {
+        String text = hraj("vezmi energetak\ninventar\npreskumaj\nkoniec\n");
+        assertTrue(text.contains("Zobral si energeťák."), text);
+        assertTrue(text.contains("Máš pri sebe: energeťák"), text);
+        assertEquals(1, text.lines().filter(line -> line.startsWith("Predmety:")).count(), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void inventarJeNaZaciatkuPrazdny() {
+        String text = hraj("inventar\nkoniec\n");
+        assertTrue(text.contains("Nemáš pri sebe nič."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void klucSaNedaZobratZIzby() {
+        String text = hraj("vezmi kluc\nkoniec\n");
+        assertTrue(text.contains("Nič také tu nie je."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void dvereSaNedajuZobrat() {
+        String text = hraj("vezmi dvere\nkoniec\n");
+        assertTrue(text.contains("To si nezoberieš."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void klucSaNedaPolozitBezKluca() {
+        String text = hraj("poloz kluc\nkoniec\n");
+        assertTrue(text.contains("Nič také pri sebe nemáš."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void polozenyEnergetakSaZobraziVKupelni() {
+        String text = hraj("vezmi energetak\nchod kupelna\npoloz energetak\npreskumaj\ninventar\nkoniec\n");
+        assertTrue(text.contains("Položil si energeťák."), text);
+        assertEquals(2, text.lines().filter("KÚPEĽŇA"::equals).count(), text);
+        assertTrue(text.contains("Predmety: energeťák, kľúč"), text);
+        assertTrue(text.contains("Nemáš pri sebe nič."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void preskumaDvere() {
+        String text = hraj("preskumaj dvere\nkoniec\n");
+        assertTrue(text.contains("Dvere na chodbu."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void vypisIzbyObsahujeZobratelnePredmety() {
+        String text = hraj("koniec\n");
+        assertEquals(List.of("Predmety: energeťák"), text.lines().filter(line -> line.startsWith("Predmety:")).toList(), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void preskumaPredmetVInventari() {
+        String text = hraj("vezmi energetak\nchod kupelna\npreskumaj energetak\nkoniec\n");
+        assertTrue(text.contains("Plechovka energeťáku, ešte studená."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void nepreskumaPredmetVInomMieste() {
+        String text = hraj("preskumaj kluc\nkoniec\n");
+        assertTrue(text.contains("Nič také tu nie je."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void novaHraObnoviPolohuPredmetov() {
+        hraj("vezmi energetak\nkoniec\n");
+        String text = hraj("inventar\nkoniec\n");
+        assertTrue(text.contains("Predmety: energeťák"), text);
+        assertTrue(text.contains("Nemáš pri sebe nič."), text);
     }
 }
