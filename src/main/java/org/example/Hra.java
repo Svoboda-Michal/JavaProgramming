@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.postavy.Postavy;
+
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -16,12 +18,10 @@ public class Hra {
 
     static Map<String, String[]> lokality = new HashMap<>();
     static Map<String, Map<String, TypPrechodu>> vychody = new HashMap<>();
-    static final Map<String, String[]> postavy = new HashMap<>(); // id -> celý řádek
-    static final Set<String> postavyPoVymene = new HashSet<>(); // už dostaly, co chtěly
+    static final Postavy postavy = new Postavy();
 
     static void nacitaj(String subor) throws ExceptionChyba {
-        postavy.clear();
-        postavyPoVymene.clear();
+        postavy.vymaz();
         try (BufferedReader r = new BufferedReader(new FileReader(subor, StandardCharsets.UTF_8))) {
             String riadok;
             while ((riadok = r.readLine()) != null) {
@@ -33,7 +33,7 @@ public class Hra {
                 } else if (p[0].equals("PRECHOD")) {
                     vychody.get(p[1]).put(p[2], TypPrechodu.valueOf(p[3]));
                 } else if (p[0].equals("POSTAVA")) {
-                    postavy.put(p[1], p); // [1] id
+                    postavy.pridaj(p);
                 }
             }
         } catch (IOException e) {
@@ -55,24 +55,6 @@ public class Hra {
     static void vypis(String kde) {
         System.out.println("\n" + lokality.get(kde)[0].toUpperCase() + "\n" + lokality.get(kde)[1]);
         System.out.println("Východy: " + String.join(", ", otvorene(kde)));
-    }
-
-    /**
-     * Rozhovor s postavou.
-     *
-     * @param kde aktuální lokace
-     * @param arg id postavy
-     * @return odpověď hry
-     */
-    static String hovor(String kde, String arg) {
-        if (arg.isEmpty()) return "S kým mám hovoriť?";
-        String[] postava = postavy.get(arg);
-        // [2] jméno, [3] lokace, [7] kdy věta po, [8] věta před, [9] věta po
-        if (postava == null || !postava[3].equals(kde)) return "Nikto taký tu nie je.";
-        if (postava[7].equals("VYMENA") && postavyPoVymene.contains(arg)) {
-            return postava[2] + ": " + postava[9];
-        }
-        return postava[2] + ": " + postava[8];
     }
 
     public static void main(String[] args) {
@@ -105,7 +87,7 @@ public class Hra {
                 } catch (ExceptionChyba e) {
                     System.out.println(e.getMessage());
                 }
-            } else if (c[0].equals("hovor")) System.out.println(hovor(kde, arg));
+            } else if (c[0].equals("hovor")) System.out.println(postavy.hovor(kde, arg));
             else System.out.println("Tomu nerozumiem. Napíš pomoc.");
         }
     }
