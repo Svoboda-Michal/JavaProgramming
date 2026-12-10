@@ -160,4 +160,42 @@ class HraTest {
         assertTrue(text.contains("Postavy: Adam"), text);
         assertTrue(text.contains("Postavy: vrátnička"), text);
     }
+
+    // vezme energeťák a dojde k Adamovi
+    String kAdamovi = "vezmi energetak\nodomkni chodba\nchod chodba\nchod izba314\n";
+
+    @org.junit.jupiter.api.Test
+    void vymenaSAdamom() {
+        String text = hraj(kAdamovi + "daj energetak adam\ninventar\nhovor adam\nkoniec\n");
+        assertTrue(text.contains("Adam si zobral energeťák. Dostal si kolejní kartu."), text);
+        assertTrue(text.contains("Máš pri sebe: kolejní karta"), text);
+        assertFalse(text.contains("Máš pri sebe: energeťák"), text);
+        assertTrue(text.contains("Vďaka, veľa šťastia na skúške!"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void vratnickaPoVymene() {
+        String text = hraj(kAdamovi + "daj energetak adam\nchod chodba\nchod vratnica\nhovor vratnicka\nkoniec\n");
+        assertTrue(text.contains("Tak šup, nech to stihneš."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void adamNechceKluc() {
+        String text = hraj("chod kupelna\nvezmi kluc\nchod izba\n" + kAdamovi + "daj kluc adam\nkoniec\n");
+        assertTrue(text.contains("Toto nechcem."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void vratnickaNicNechce() {
+        String text = hraj("vezmi energetak\nodomkni chodba\nchod chodba\nchod vratnica\ndaj energetak vratnicka\nkoniec\n");
+        assertTrue(text.contains("Toto nechcem."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void dajBezPredmetuAleboPostavy() {
+        String text = hraj("daj\ndaj kluc adam\nvezmi energetak\ndaj energetak adam\nkoniec\n");
+        assertTrue(text.contains("Čo a komu mám dať?"), text);
+        assertTrue(text.contains("Nič také pri sebe nemáš."), text);
+        assertTrue(text.contains("Nikto taký tu nie je."), text);
+    }
 }
