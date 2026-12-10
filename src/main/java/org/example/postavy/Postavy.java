@@ -12,6 +12,14 @@ public class Postavy {
 
     private final Map<String, String[]> postavy = new HashMap<>(); // id -> celý řádek
     private final Set<String> postavyPoVymene = new HashSet<>(); // už dostaly, co chtěly
+    private final Map<String, String> kdeJePredmet; // předmět -> lokace nebo INVENTAR
+
+    /**
+     * @param kdeJePredmet kde leží předměty
+     */
+    public Postavy(Map<String, String> kdeJePredmet) {
+        this.kdeJePredmet = kdeJePredmet;
+    }
 
     /**
      * Smaže postavy i výměny před novou hrou.
@@ -59,5 +67,28 @@ public class Postavy {
             return postava[2] + ": " + postava[9];
         }
         return postava[2] + ": " + postava[8];
+    }
+
+    /**
+     * Dá předmět postavě.
+     *
+     * @param kde aktuální lokace
+     * @param arg id předmětu a id postavy
+     * @return odpověď hry
+     */
+    public String daj(String kde, String arg) {
+        String[] slova = arg.split(" ");
+        if (slova.length < 2) return "Čo a komu mám dať?";
+        String predmet = slova[0];
+        String id = slova[1];
+        if (!"INVENTAR".equals(kdeJePredmet.get(predmet))) return "Nič také pri sebe nemáš.";
+        String[] postava = postavy.get(id);
+        // [3] lokace, [4] co chce, [5] odměna, [6] text výměny
+        if (postava == null || !postava[3].equals(kde)) return "Nikto taký tu nie je.";
+        if (!postava[4].equals(predmet)) return "Toto nechcem.";
+        kdeJePredmet.put(predmet, "-");
+        kdeJePredmet.put(postava[5], "INVENTAR");
+        postavyPoVymene.add(id);
+        return postava[6];
     }
 }

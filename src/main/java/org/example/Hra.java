@@ -19,12 +19,12 @@ public class Hra {
 
     static Map<String, String[]> lokality = new HashMap<>();
     static Map<String, Map<String, TypPrechodu>> vychody = new HashMap<>();
-    static final Postavy postavy = new Postavy();
 
     private record Predmet(String nazov, String popis, boolean zobratelny) {}
 
     private static final Map<String, Predmet> predmety = new HashMap<>();
     private static final Map<String, String> kdeJePredmet = new LinkedHashMap<>();
+    static final Postavy postavy = new Postavy(kdeJePredmet);
 
     static void nacitaj(String subor) throws ExceptionChyba {
         postavy.vymaz();
@@ -148,7 +148,7 @@ public class Hra {
             String[] c = (sc.nextLine().trim().toLowerCase() + " ").split("\\s+", 2);
             String arg = c[1].trim();
             if (c[0].equals("koniec")) break;
-            else if (c[0].equals("pomoc")) System.out.println("Príkazy: chod <miesto>, odomkni <miesto>, hovor <postava>, pomoc, koniec");
+            else if (c[0].equals("pomoc")) System.out.println("Príkazy: chod <miesto>, odomkni <miesto>, hovor <postava>, daj <predmet> <postava>, pomoc, koniec");
             else if (c[0].equals("odomkni") && vychody.get(kde).containsKey(arg)) {
                 vychody.get(kde).put(arg, TypPrechodu.VOLNY);
                 vychody.get(arg).put(kde, TypPrechodu.VOLNY);
@@ -163,6 +163,7 @@ public class Hra {
                     System.out.println(e.getMessage());
                 }
             } else if (c[0].equals("hovor")) System.out.println(postavy.hovor(kde, arg));
+            else if (c[0].equals("daj")) System.out.println(postavy.daj(kde, arg));
             else if (c[0].equals("vezmi")) vezmi(kde, arg);
             else if (c[0].equals("poloz")) poloz(kde, arg);
             else if (c[0].equals("inventar")) vypisInventar();
