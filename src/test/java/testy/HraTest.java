@@ -237,4 +237,10 @@ class HraTest {
         assertTrue(text.contains("Kartu mám, ale bez energeťáku nevstanem."), text);
         assertFalse(text.contains("Vďaka, veľa šťastia na skúške!"), text);
     }
+
+    @org.junit.jupiter.api.Test
+    void pomocUkazujeHovorADaj() {
+        String text = hraj("pomoc\nkoniec\n");
+        assertTrue(text.contains("hovor <postava>, daj <predmet> <postava>"), text);
+    }
 }
