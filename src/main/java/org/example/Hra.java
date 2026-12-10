@@ -57,6 +57,24 @@ public class Hra {
         System.out.println("Východy: " + String.join(", ", otvorene(kde)));
     }
 
+    /**
+     * Rozhovor s postavou.
+     *
+     * @param kde aktuální lokace
+     * @param arg id postavy
+     * @return odpověď hry
+     */
+    static String hovor(String kde, String arg) {
+        if (arg.isEmpty()) return "S kým mám hovoriť?";
+        String[] postava = postavy.get(arg);
+        // [2] jméno, [3] lokace, [7] kdy věta po, [8] věta před, [9] věta po
+        if (postava == null || !postava[3].equals(kde)) return "Nikto taký tu nie je.";
+        if (postava[7].equals("VYMENA") && postavyPoVymene.contains(arg)) {
+            return postava[2] + ": " + postava[9];
+        }
+        return postava[2] + ": " + postava[8];
+    }
+
     public static void main(String[] args) {
         try {
             nacitaj("svet.txt");
@@ -73,7 +91,7 @@ public class Hra {
             String[] c = (sc.nextLine().trim().toLowerCase() + " ").split("\\s+", 2);
             String arg = c[1].trim();
             if (c[0].equals("koniec")) break;
-            else if (c[0].equals("pomoc")) System.out.println("Príkazy: chod <miesto>, odomkni <miesto>, pomoc, koniec");
+            else if (c[0].equals("pomoc")) System.out.println("Príkazy: chod <miesto>, odomkni <miesto>, hovor <postava>, pomoc, koniec");
             else if (c[0].equals("odomkni") && vychody.get(kde).containsKey(arg)) {
                 vychody.get(kde).put(arg, TypPrechodu.VOLNY);
                 vychody.get(arg).put(kde, TypPrechodu.VOLNY);
@@ -87,7 +105,8 @@ public class Hra {
                 } catch (ExceptionChyba e) {
                     System.out.println(e.getMessage());
                 }
-            } else System.out.println("Tomu nerozumiem. Napíš pomoc.");
+            } else if (c[0].equals("hovor")) System.out.println(hovor(kde, arg));
+            else System.out.println("Tomu nerozumiem. Napíš pomoc.");
         }
     }
 }
