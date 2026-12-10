@@ -15,3 +15,7 @@ PRECHOD;izba314;chodba;VOLNY
 PRECHOD;chodba;vratnica;VOLNY
 PRECHOD;vratnica;chodba;VOLNY
 PRECHOD;vratnica;von;ZAMKNUTY
+# POSTAVA;id;meno;lokalita;chce;odmena;textVymeny;kedyVetaPo;vetaPred;vetaPo
+# kedyVetaPo: VYMENA = po výměně, id předmětu = když ho hráč má u sebe
+POSTAVA;adam;Adam;314;energetak;karta;Adam si zobral energeťák. Dostal si kolejní kartu.;VYMENA;Kartu mám, ale bez energeťáku nevstanem. Prines mi ho.;Vďaka, veľa šťastia na skúške!
+POSTAVA;vratnicka;vrátnička;vratnica;-;-;-;karta;Bez kolejní karty ťa von nepustím.;Tak šup, nech to stihneš.
