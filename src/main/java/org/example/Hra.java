@@ -9,6 +9,7 @@ public class Hra {
     enum TypPrechodu { VOLNY, ZAMKNUTY }
 
     static final String START = "izba";
+    private static final String INVENTAR = "INVENTAR";
 
     static class ExceptionChyba extends Exception {
         ExceptionChyba(String sprava) { super(sprava); }
@@ -17,7 +18,14 @@ public class Hra {
     static Map<String, String[]> lokality = new HashMap<>();
     static Map<String, Map<String, TypPrechodu>> vychody = new HashMap<>();
 
+    private record Predmet(String nazov, String popis, boolean zobratelny) {}
+
+    private static final Map<String, Predmet> predmety = new HashMap<>();
+    private static final Map<String, String> kdeJePredmet = new LinkedHashMap<>();
+
     static void nacitaj(String subor) throws ExceptionChyba {
+        predmety.clear();
+        kdeJePredmet.clear();
         try (BufferedReader r = new BufferedReader(new FileReader(subor, StandardCharsets.UTF_8))) {
             String riadok;
             while ((riadok = r.readLine()) != null) {
@@ -26,8 +34,18 @@ public class Hra {
                 if (p[0].equals("LOKALITA")) {
                     lokality.put(p[1], new String[]{p[2], p[3]});
                     vychody.put(p[1], new LinkedHashMap<>());
-                } else {
+                } else if (p[0].equals("PRECHOD")) {
                     vychody.get(p[1]).put(p[2], TypPrechodu.valueOf(p[3]));
+                } else if (p[0].equals("PREDMET")) {
+                    boolean zobratelny = switch (p[5]) {
+                        case "ANO" -> true;
+                        case "NIE" -> false;
+                        default -> throw new IllegalArgumentException();
+                    };
+                    predmety.put(p[1], new Predmet(p[2], p[3], zobratelny));
+                    kdeJePredmet.put(p[1], p[4]);
+                } else {
+                    throw new IllegalArgumentException();
                 }
             }
         } catch (IOException e) {
@@ -48,7 +66,62 @@ public class Hra {
 
     static void vypis(String kde) {
         System.out.println("\n" + lokality.get(kde)[0].toUpperCase() + "\n" + lokality.get(kde)[1]);
+        String nazvy = nazvyZobratelnychPredmetov(kde);
+        if (!nazvy.isEmpty()) System.out.println("Predmety: " + nazvy);
         System.out.println("Východy: " + String.join(", ", otvorene(kde)));
+    }
+
+    private static String nazvyZobratelnychPredmetov(String kde) {
+        StringJoiner nazvy = new StringJoiner(", ");
+        for (var zaznam : kdeJePredmet.entrySet()) {
+            if (kde.equals(zaznam.getValue())) {
+                Predmet predmet = predmety.get(zaznam.getKey());
+                if (predmet.zobratelny()) nazvy.add(predmet.nazov());
+            }
+        }
+        return nazvy.toString();
+    }
+
+    private static void vezmi(String kde, String id) {
+        if (!kde.equals(kdeJePredmet.get(id))) {
+            System.out.println("Nič také tu nie je.");
+            return;
+        }
+        Predmet predmet = predmety.get(id);
+        if (!predmet.zobratelny()) {
+            System.out.println("To si nezoberieš.");
+            return;
+        }
+        kdeJePredmet.put(id, INVENTAR);
+        System.out.println("Zobral si " + predmet.nazov() + ".");
+    }
+
+    private static void poloz(String kde, String id) {
+        if (!INVENTAR.equals(kdeJePredmet.get(id))) {
+            System.out.println("Nič také pri sebe nemáš.");
+            return;
+        }
+        kdeJePredmet.put(id, kde);
+        System.out.println("Položil si " + predmety.get(id).nazov() + ".");
+    }
+
+    private static void vypisInventar() {
+        String nazvy = nazvyZobratelnychPredmetov(INVENTAR);
+        if (nazvy.isEmpty()) System.out.println("Nemáš pri sebe nič.");
+        else System.out.println("Máš pri sebe: " + nazvy);
+    }
+
+    private static void preskumaj(String kde, String id) {
+        if (id.isEmpty()) {
+            vypis(kde);
+            return;
+        }
+        String poloha = kdeJePredmet.get(id);
+        if (kde.equals(poloha) || INVENTAR.equals(poloha)) {
+            System.out.println(predmety.get(id).popis());
+        } else {
+            System.out.println("Nič také tu nie je.");
+        }
     }
 
     public static void main(String[] args) {
@@ -81,7 +154,11 @@ public class Hra {
                 } catch (ExceptionChyba e) {
                     System.out.println(e.getMessage());
                 }
-            } else System.out.println("Tomu nerozumiem. Napíš pomoc.");
+            } else if (c[0].equals("vezmi")) vezmi(kde, arg);
+            else if (c[0].equals("poloz")) poloz(kde, arg);
+            else if (c[0].equals("inventar")) vypisInventar();
+            else if (c[0].equals("preskumaj")) preskumaj(kde, arg);
+            else System.out.println("Tomu nerozumiem. Napíš pomoc.");
         }
     }
 }
