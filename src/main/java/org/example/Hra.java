@@ -9,6 +9,7 @@ public class Hra {
     enum TypPrechodu { VOLNY, ZAMKNUTY }
 
     static final String START = "izba";
+    private static final String INVENTAR = "INVENTAR";
 
     static class ExceptionChyba extends Exception {
         ExceptionChyba(String sprava) { super(sprava); }
@@ -81,6 +82,48 @@ public class Hra {
         return nazvy.toString();
     }
 
+    private static void vezmi(String kde, String id) {
+        if (!kde.equals(kdeJePredmet.get(id))) {
+            System.out.println("Nič také tu nie je.");
+            return;
+        }
+        Predmet predmet = predmety.get(id);
+        if (!predmet.zobratelny()) {
+            System.out.println("To si nezoberieš.");
+            return;
+        }
+        kdeJePredmet.put(id, INVENTAR);
+        System.out.println("Zobral si " + predmet.nazov() + ".");
+    }
+
+    private static void poloz(String kde, String id) {
+        if (!INVENTAR.equals(kdeJePredmet.get(id))) {
+            System.out.println("Nič také pri sebe nemáš.");
+            return;
+        }
+        kdeJePredmet.put(id, kde);
+        System.out.println("Položil si " + predmety.get(id).nazov() + ".");
+    }
+
+    private static void vypisInventar() {
+        String nazvy = nazvyZobratelnychPredmetov(INVENTAR);
+        if (nazvy.isEmpty()) System.out.println("Nemáš pri sebe nič.");
+        else System.out.println("Máš pri sebe: " + nazvy);
+    }
+
+    private static void preskumaj(String kde, String id) {
+        if (id.isEmpty()) {
+            vypis(kde);
+            return;
+        }
+        String poloha = kdeJePredmet.get(id);
+        if (kde.equals(poloha) || INVENTAR.equals(poloha)) {
+            System.out.println(predmety.get(id).popis());
+        } else {
+            System.out.println("Nič také tu nie je.");
+        }
+    }
+
     public static void main(String[] args) {
         try {
             nacitaj("svet.txt");
@@ -111,7 +154,11 @@ public class Hra {
                 } catch (ExceptionChyba e) {
                     System.out.println(e.getMessage());
                 }
-            } else System.out.println("Tomu nerozumiem. Napíš pomoc.");
+            } else if (c[0].equals("vezmi")) vezmi(kde, arg);
+            else if (c[0].equals("poloz")) poloz(kde, arg);
+            else if (c[0].equals("inventar")) vypisInventar();
+            else if (c[0].equals("preskumaj")) preskumaj(kde, arg);
+            else System.out.println("Tomu nerozumiem. Napíš pomoc.");
         }
     }
 }
