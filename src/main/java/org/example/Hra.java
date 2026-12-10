@@ -74,6 +74,8 @@ public class Hra {
         System.out.println("\n" + lokality.get(kde)[0].toUpperCase() + "\n" + lokality.get(kde)[1]);
         String nazvy = nazvyZobratelnychPredmetov(kde);
         if (!nazvy.isEmpty()) System.out.println("Predmety: " + nazvy);
+        String mena = postavy.mena(kde);
+        if (!mena.isEmpty()) System.out.println("Postavy: " + mena);
         System.out.println("Východy: " + String.join(", ", otvorene(kde)));
     }
 

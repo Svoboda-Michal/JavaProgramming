@@ -29,6 +29,21 @@ public class Postavy {
     }
 
     /**
+     * @param kde lokace
+     * @return jména postav v lokaci oddělená čárkou, prázdný řetězec když tam nikdo není
+     */
+    public String mena(String kde) {
+        StringBuilder sb = new StringBuilder();
+        for (String[] postava : postavy.values()) {
+            if (postava[3].equals(kde)) { // [3] lokace
+                if (sb.length() > 0) sb.append(", ");
+                sb.append(postava[2]); // [2] jméno
+            }
+        }
+        return sb.toString();
+    }
+
+    /**
      * Rozhovor s postavou.
      *
      * @param kde aktuální lokace

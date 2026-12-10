@@ -147,4 +147,17 @@ class HraTest {
         assertTrue(text.contains("Predmety: energeťák"), text);
         assertTrue(text.contains("Nemáš pri sebe nič."), text);
     }
+
+    @org.junit.jupiter.api.Test
+    void hovorSAdamom() {
+        String text = hraj("odomkni chodba\nchod chodba\nchod izba314\nhovor adam\nkoniec\n");
+        assertTrue(text.contains("Kartu mám, ale bez energeťáku nevstanem. Prines mi ho."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void vypisUkazujePostavy() {
+        String text = hraj("odomkni chodba\nchod chodba\nchod izba314\nchod chodba\nchod vratnica\nkoniec\n");
+        assertTrue(text.contains("Postavy: Adam"), text);
+        assertTrue(text.contains("Postavy: vrátnička"), text);
+    }
 }
