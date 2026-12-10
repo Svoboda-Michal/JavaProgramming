@@ -7,7 +7,7 @@
 TEXT;nazov;ÚTEK Z KOLEJE
 TEXT;uvod;Zobudil si sa zamknutý v izbe a o hodinu máš skúšku. Dostaň sa von!
 TEXT;vyhra;Si vonku a skúšku stihneš. VÝHRA!
-TEXT;pomoc;Príkazy: chod <lokalita>, preskumaj [vec], vezmi <predmet>, poloz <predmet>, pouzi <predmet> <cieľ>, hovor <postava>, daj <predmet> <postava>, inventar, uloz <názov>, nahraj <názov>, pomoc, koniec
+TEXT;pomoc;Príkazy: chod <lokalita>, preskumaj [vec], vezmi <predmet>, poloz <predmet>, pouzi <predmet> <cieľ>, hovor <postava>, daj <predmet> <postava>, vezmi <predmet>, inventar, uloz <názov>, nahraj <názov>, pomoc, koniec
 LOKALITA;izba;Izba 315;Tvoja izba. Neustlaná posteľ, stôl a dvere na chodbu.;izba
 LOKALITA;kupelna;Kúpeľňa;Malá kúpeľňa so sprchou a zrkadlom.;kúpeľňa
 LOKALITA;chodba;Chodba;Chodba na 3. poschodí. Na konci sú schody dole k vrátnici.;chodba
