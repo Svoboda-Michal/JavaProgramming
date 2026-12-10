@@ -228,4 +228,10 @@ public class PostavyTest {
         postavy.daj("314", "energetak adam");
         assertEquals(VRATNICKA_PO, postavy.hovor("vratnica", "vratnicka"));
     }
+
+    @Test
+    public void testDajViacMedzier() {
+        kdeJePredmet.put("energetak", "INVENTAR");
+        assertEquals(VYMENA, postavy.daj("314", "energetak   adam"));
+    }
 }

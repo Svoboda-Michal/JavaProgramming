@@ -83,7 +83,7 @@ public class Postavy {
         String[] slova = arg.split(" ");
         if (slova.length < 2) return "Čo a komu mám dať?";
         String predmet = slova[0];
-        String id = slova[1];
+        String id = slova[slova.length - 1]; // poslední slovo
         if (!"INVENTAR".equals(kdeJePredmet.get(predmet))) return "Nič také pri sebe nemáš.";
         String[] postava = postavy.get(id);
         // [3] lokace, [4] co chce, [5] odměna, [6] text výměny
