@@ -42,6 +42,7 @@ class HraTest {
     void vyhra() {
         String text = hraj("odomkni chodba\nchod chodba\nchod vratnica\nodomkni von\nchod von\n");
         assertTrue(text.contains("VÝHRA!"), "Hra sa nedala vyhrať. Výstup hry:\n" + text);
+        assertFalse(text.contains("VONKU"), "Pri výhre sa nemá vypisovať lokalita. Výstup hry:\n" + text);
     }
 
     @org.junit.jupiter.api.Test
@@ -146,6 +147,90 @@ class HraTest {
         String text = hraj("inventar\nkoniec\n");
         assertTrue(text.contains("Predmety: energeťák"), text);
         assertTrue(text.contains("Nemáš pri sebe nič."), text);
+    }
+
+    // zoberie kľúč v kúpeľni, odomkne dvere a prejde na chodbu (podľa ukážky v zadaní)
+    static final String CESTA_NA_CHODBU = "chod kupelna\nvezmi kluc\nchod izba\npouzi kluc dvere\nchod chodba\n";
+
+    @org.junit.jupiter.api.Test
+    void uvod() {
+        String text = hraj("koniec\n");
+        assertTrue(text.contains("ÚTEK Z KOLEJE"), text);
+        assertTrue(text.contains("o hodinu máš skúšku"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void vypisujuSaAjZamknuteVychody() {
+        String text = hraj("koniec\n");
+        assertTrue(text.contains("Východy: kúpeľňa, chodba"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void pomoc() {
+        String text = hraj("pomoc\nkoniec\n");
+        assertTrue(text.contains("pouzi <predmet> <cieľ>"), text);
+        assertTrue(text.contains("uloz <názov>"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void izba314() {
+        String text = hraj(CESTA_NA_CHODBU + "chod 314\nkoniec\n");
+        assertTrue(text.contains("Východy: izba, 314, vrátnica"), text);
+        assertTrue(text.contains("IZBA 314"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void izba314SaDaAjCezId() {
+        String text = hraj(CESTA_NA_CHODBU + "chod izba314\nkoniec\n");
+        assertTrue(text.contains("IZBA 314"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void klucOdomkneDvere() {
+        String text = hraj(CESTA_NA_CHODBU + "koniec\n");
+        assertTrue(text.contains("Odomkol si dvere."), text);
+        assertTrue(text.contains("CHODBA"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void odomknuteDvereIduAjSpat() {
+        String text = hraj(CESTA_NA_CHODBU + "chod izba\nkoniec\n");
+        assertFalse(text.contains("Dvere sú zamknuté."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void klucVKupelniNejde() {
+        String text = hraj("chod kupelna\nvezmi kluc\npouzi kluc dvere\nkoniec\n");
+        assertTrue(text.contains("To nejde."), text);
+        assertFalse(text.contains("Odomkol si dvere."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void pouziBezKluca() {
+        String text = hraj("pouzi kluc dvere\nkoniec\n");
+        assertTrue(text.contains("Nič také pri sebe nemáš."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void energetakNaDvereNejde() {
+        String text = hraj("vezmi energetak\npouzi energetak dvere\nkoniec\n");
+        assertTrue(text.contains("To nejde."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void pouziBezCielaHraNespadne() {
+        String text = hraj("pouzi\nchod kupelna\nvezmi kluc\npouzi kluc\npomoc\nkoniec\n");
+        assertTrue(text.contains("Nič také pri sebe nemáš."), text);
+        assertTrue(text.contains("To nejde."), text);
+        assertTrue(text.contains("Príkazy:"), "Hra po zlom príkaze nepokračovala. Výstup hry:\n" + text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void turniketBezKartyNepusti() {
+        String text = hraj(CESTA_NA_CHODBU + "chod vratnica\nchod von\nkoniec\n");
+        assertTrue(text.contains("Východy: chodba, von"), text);
+        assertTrue(text.contains("Bez kolejní karty ťa turniket nepustí."), text);
+        assertFalse(text.contains("VÝHRA!"), text);
     }
 
     @org.junit.jupiter.api.Test
