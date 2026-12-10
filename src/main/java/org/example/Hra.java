@@ -16,8 +16,12 @@ public class Hra {
 
     static Map<String, String[]> lokality = new HashMap<>();
     static Map<String, Map<String, TypPrechodu>> vychody = new HashMap<>();
+    static final Map<String, String[]> postavy = new HashMap<>(); // id -> celý řádek
+    static final Set<String> postavyPoVymene = new HashSet<>(); // už dostaly, co chtěly
 
     static void nacitaj(String subor) throws ExceptionChyba {
+        postavy.clear();
+        postavyPoVymene.clear();
         try (BufferedReader r = new BufferedReader(new FileReader(subor, StandardCharsets.UTF_8))) {
             String riadok;
             while ((riadok = r.readLine()) != null) {
@@ -26,8 +30,10 @@ public class Hra {
                 if (p[0].equals("LOKALITA")) {
                     lokality.put(p[1], new String[]{p[2], p[3]});
                     vychody.put(p[1], new LinkedHashMap<>());
-                } else {
+                } else if (p[0].equals("PRECHOD")) {
                     vychody.get(p[1]).put(p[2], TypPrechodu.valueOf(p[3]));
+                } else if (p[0].equals("POSTAVA")) {
+                    postavy.put(p[1], p); // [1] id
                 }
             }
         } catch (IOException e) {
