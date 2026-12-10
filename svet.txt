@@ -20,6 +20,7 @@ PREDMET;energetak;energeťák;Plechovka energeťáku, ešte studená.;izba;ANO
 PREDMET;kluc;kľúč;Malý kľúč od dverí izby 315.;kupelna;ANO
 PREDMET;dvere;dvere;Dvere na chodbu.;izba;NIE
 PREDMET;turniket;turniket;Turniket. Pustí len s kolejnou kartou.;vratnica;NIE
+PREDMET;karta;kolejní karta;Kolejná karta s tvojou fotkou.;-;ANO
 # POSTAVA;id;meno;lokalita;chce;odmena;textVymeny;kedyVetaPo;vetaPred;vetaPo
 # kedyVetaPo: VYMENA = po výměně, id předmětu = když ho hráč má u sebe
 POSTAVA;adam;Adam;izba314;energetak;karta;Adam si zobral energeťák. Dostal si kolejní kartu.;VYMENA;Kartu mám, ale bez energeťáku nevstanem. Prines mi ho.;Vďaka, veľa šťastia na skúške!
