@@ -198,4 +198,43 @@ class HraTest {
         assertTrue(text.contains("Nič také pri sebe nemáš."), text);
         assertTrue(text.contains("Nikto taký tu nie je."), text);
     }
+
+    @org.junit.jupiter.api.Test
+    void poradieVoVypiseLokality() {
+        String text = hraj(kAdamovi + "poloz energetak\npreskumaj\nkoniec\n").replace("\r", "");
+        assertTrue(text.contains("Predmety: energeťák\nPostavy: Adam\nVýchody: chodba"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void lokalitaBezPostavNemaRiadokPostavy() {
+        String text = hraj("koniec\n");
+        assertFalse(text.contains("Postavy:"), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void polozenyEnergetakSaNedaDat() {
+        String text = hraj(kAdamovi + "poloz energetak\ndaj energetak adam\nkoniec\n");
+        assertTrue(text.contains("Nič také pri sebe nemáš."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void vratnickaKedHracPoloziKartu() {
+        String text = hraj(kAdamovi + "daj energetak adam\nchod chodba\nchod vratnica\npoloz karta\nhovor vratnicka\nkoniec\n");
+        assertTrue(text.contains("Bez kolejní karty ťa von nepustím."), text);
+        assertFalse(text.contains("Tak šup, nech to stihneš."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void prikazyVelkymiPismenami() {
+        String text = hraj(kAdamovi + "HOVOR ADAM\nkoniec\n");
+        assertTrue(text.contains("Kartu mám, ale bez energeťáku nevstanem."), text);
+    }
+
+    @org.junit.jupiter.api.Test
+    void novaHraZabudneVymenu() {
+        hraj(kAdamovi + "daj energetak adam\nkoniec\n");
+        String text = hraj(kAdamovi + "hovor adam\nkoniec\n");
+        assertTrue(text.contains("Kartu mám, ale bez energeťáku nevstanem."), text);
+        assertFalse(text.contains("Vďaka, veľa šťastia na skúške!"), text);
+    }
 }
