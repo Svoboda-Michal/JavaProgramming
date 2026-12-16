@@ -87,7 +87,7 @@ public class Hra {
     }
 
     static void vypis(String kde) {
-        System.out.println("\n" + lokality.get(kde)[0].toUpperCase() + "\n" + lokality.get(kde)[1]);
+        System.out.println(lokality.get(kde)[0].toUpperCase() + "\n" + lokality.get(kde)[1]);
         String nazvy = nazvyZobratelnychPredmetov(kde);
         if (!nazvy.isEmpty()) System.out.println("Predmety: " + nazvy);
         String mena = postavy.mena(kde);
@@ -199,19 +199,19 @@ public class Hra {
         }
         String kde = START;
         System.out.println(texty.get("nazov") + "\n" + texty.get("uvod"));
+        System.out.println();
         vypis(kde);
         Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
-        while (!kde.equals(CIEL) && sc.hasNextLine()) {
+        while (!kde.equals(CIEL)) {
+            System.out.println();
             System.out.print("> ");
+            System.out.flush();
+            if (!sc.hasNextLine()) break;
             String[] c = (sc.nextLine().trim().toLowerCase() + " ").split("\\s+", 2);
             String arg = c[1].trim();
             if (c[0].equals("koniec")) break;
             else if (c[0].equals("pomoc")) System.out.println(texty.get("pomoc"));
-            else if (c[0].equals("odomkni") && vychody.get(kde).containsKey(arg)) {
-                vychody.get(kde).put(arg, TypPrechodu.VOLNY);
-                vychody.get(arg).put(kde, TypPrechodu.VOLNY);
-                System.out.println("Odomkol si.");
-            } else if (c[0].equals("chod")) {
+            else if (c[0].equals("chod")) {
                 try {
                     String ciel = najdiVychod(kde, arg);
                     TypPrechodu typ = vychody.get(kde).get(ciel);
