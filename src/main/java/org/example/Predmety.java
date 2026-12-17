@@ -13,7 +13,7 @@ public class Predmety {
     // p = PREDMET;id;nazov;popis;lokalita;zobratelny (ANO/NIE)
     public void pridaj(String[] p) {
         if (!p[5].equals("ANO") && !p[5].equals("NIE")) throw new IllegalArgumentException();
-        predmety.put(p[1], new Predmet(p[2], p[3], p[5].equals("ANO")));
+        predmety.put(p[1], new Predmet(p[2], p[3], p[5].equals("ANO"), p[6]));
         kdeJePredmet.put(p[1], p[4]);
     }
 
@@ -48,13 +48,13 @@ public class Predmety {
         Predmet predmet = predmety.get(id);
         if (!predmet.isZobratelny()) return "To si nezoberieš.";
         kdeJePredmet.put(id, INVENTAR);
-        return "Zobral si " + predmet.getNazov() + ".";
+        return "Zobral si " + predmet.getNazov4() + ".";
     }
 
     public String poloz(String kde, String id) {
         if (!maHrac(id)) return "Nič také pri sebe nemáš.";
         kdeJePredmet.put(id, kde);
-        return "Položil si " + predmety.get(id).getNazov() + ".";
+        return "Položil si " + predmety.get(id).getNazov4() + ".";
     }
 
     public String inventar() {
