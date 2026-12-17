@@ -53,4 +53,11 @@ class PredmetyTest {
         String text = hraj(VYMENA_ZA_KARTU + "inventar\nkoniec\n");
         assertTrue(text.contains("Máš pri sebe: kľúč, kolejní karta"), text);
     }
+
+    @org.junit.jupiter.api.Test
+    void zamknuteDvereMajuTextZDat() {
+        String text = hraj("chod chodba\nkoniec\n");
+        assertTrue(text.contains("Dvere sú zamknuté."), text);
+        assertFalse(text.contains("CHODBA"), text);
+    }
 }

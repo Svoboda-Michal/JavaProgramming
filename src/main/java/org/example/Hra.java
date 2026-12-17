@@ -76,7 +76,7 @@ public class Hra {
     private void chod(String arg) throws ExceptionChyba {
         Prechod prechod = svet.najdiVychod(arg);
         if (prechod == null) throw new ExceptionChyba("Tam sa odtiaľto nedostaneš.");
-        if (prechod.getTyp() == TypPrechodu.ZAMKNUTY) throw new ExceptionChyba("Dvere sú zamknuté.");
+        if (prechod.getTyp() == TypPrechodu.ZAMKNUTY) throw new ExceptionChyba(prechod.getTextKedHoNemas());
         if (prechod.getTyp() == TypPrechodu.PREDMET) {
             // napr. turniket: pustí len s kartou v inventári
             if (!svet.getPredmety().maHrac(prechod.getPotrebnyPredmet())) {

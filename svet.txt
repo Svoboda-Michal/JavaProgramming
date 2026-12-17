@@ -16,8 +16,8 @@ LOKALITA;vratnica;Vrátnica;Hala na prízemí. Za okienkom sedí vrátnička, pr
 LOKALITA;von;Vonku;Pred kolejou.;von
 PRECHOD;izba;kupelna;VOLNY
 PRECHOD;kupelna;izba;VOLNY
-PRECHOD;izba;chodba;ZAMKNUTY
-PRECHOD;chodba;izba;ZAMKNUTY
+PRECHOD;izba;chodba;ZAMKNUTY;kluc;Dvere sú zamknuté.
+PRECHOD;chodba;izba;ZAMKNUTY;kluc;Dvere sú zamknuté.
 PRECHOD;chodba;izba314;VOLNY
 PRECHOD;izba314;chodba;VOLNY
 PRECHOD;chodba;vratnica;VOLNY
