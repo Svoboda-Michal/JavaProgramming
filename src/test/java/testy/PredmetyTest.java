@@ -60,4 +60,10 @@ class PredmetyTest {
         assertTrue(text.contains("Dvere sú zamknuté."), text);
         assertFalse(text.contains("CHODBA"), text);
     }
+
+    @org.junit.jupiter.api.Test
+    void pomocUkazujeVezmiLenRaz() {
+        String text = hraj("pomoc\nkoniec\n");
+        assertEquals(1, text.split("vezmi <predmet>", -1).length - 1, text);
+    }
 }
