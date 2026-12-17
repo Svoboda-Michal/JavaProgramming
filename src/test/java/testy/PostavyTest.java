@@ -17,10 +17,10 @@ public class PostavyTest {
     private static final String ADAM = "POSTAVA;adam;Adam;314;energetak;karta;Adam si zobral energeťák. Dostal si kolejní kartu.;VYMENA;Kartu mám, ale bez energeťáku nevstanem. Prines mi ho.;Vďaka, veľa šťastia na skúške!";
     private static final String VRATNICKA = "POSTAVA;vratnicka;vrátnička;vratnica;-;-;-;karta;Bez kolejní karty ťa von nepustím.;Tak šup, nech to stihneš.";
 
-    private static final String ADAM_PRED = "Adam: Kartu mám, ale bez energeťáku nevstanem. Prines mi ho.";
-    private static final String ADAM_PO = "Adam: Vďaka, veľa šťastia na skúške!";
-    private static final String VRATNICKA_PRED = "vrátnička: Bez kolejní karty ťa von nepustím.";
-    private static final String VRATNICKA_PO = "vrátnička: Tak šup, nech to stihneš.";
+    private static final String ADAM_PRED = "Adam: „Kartu mám, ale bez energeťáku nevstanem. Prines mi ho.“";
+    private static final String ADAM_PO = "Adam: „Vďaka, veľa šťastia na skúške!“";
+    private static final String VRATNICKA_PRED = "vrátnička: „Bez kolejní karty ťa von nepustím.“";
+    private static final String VRATNICKA_PO = "vrátnička: „Tak šup, nech to stihneš.“";
     private static final String VYMENA = "Adam si zobral energeťák. Dostal si kolejní kartu.";
 
     private Map<String, String> kdeJePredmet;
