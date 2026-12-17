@@ -1,13 +1,14 @@
 # TEXT;kluc;text
 # LOKALITA;id;nazov;popis;nazovVychodu   (nazovVychodu sa vypíše pri Východy, hráč môže písať id aj nazovVychodu)
-# PRECHOD;odkial;kam;TYP   (TYP: VOLNY alebo ZAMKNUTY)
+# PRECHOD;odkial;kam;VOLNY
+# PRECHOD;odkial;kam;ZAMKNUTY;potrebnyPredmet;textKedHoNemas
 # PRECHOD;odkial;kam;PREDMET;potrebnyPredmet;textKedHoNemas;textKedHoMas
 # POUZITIE;predmet;ciel;lokalita;efekt;odkial;kam;text   (efekt: ODOMKNI = odomkne prechod odkial-kam oboma smermi)
-# PREDMET;id;nazov;popis;lokalita;zobratelny (ANO/NIE)
+# PREDMET;id;nazov;popis;lokalita;zobratelny (ANO/NIE);nazov4 (4. pád, použije sa v hláškach vezmi a poloz)
 TEXT;nazov;ÚTEK Z KOLEJE
 TEXT;uvod;Zobudil si sa zamknutý v izbe a o hodinu máš skúšku. Dostaň sa von!
 TEXT;vyhra;Si vonku a skúšku stihneš. VÝHRA!
-TEXT;pomoc;Príkazy: chod <lokalita>, preskumaj [vec], vezmi <predmet>, poloz <predmet>, pouzi <predmet> <cieľ>, hovor <postava>, daj <predmet> <postava>, vezmi <predmet>, inventar, uloz <názov>, nahraj <názov>, pomoc, koniec
+TEXT;pomoc;Príkazy: chod <lokalita>, preskumaj [vec], vezmi <predmet>, poloz <predmet>, pouzi <predmet> <cieľ>, hovor <postava>, daj <predmet> <postava>, inventar, uloz <názov>, nahraj <názov>, pomoc, koniec
 LOKALITA;izba;Izba 315;Tvoja izba. Neustlaná posteľ, stôl a dvere na chodbu.;izba
 LOKALITA;kupelna;Kúpeľňa;Malá kúpeľňa so sprchou a zrkadlom.;kúpeľňa
 LOKALITA;chodba;Chodba;Chodba na 3. poschodí. Na konci sú schody dole k vrátnici.;chodba
@@ -16,19 +17,19 @@ LOKALITA;vratnica;Vrátnica;Hala na prízemí. Za okienkom sedí vrátnička, pr
 LOKALITA;von;Vonku;Pred kolejou.;von
 PRECHOD;izba;kupelna;VOLNY
 PRECHOD;kupelna;izba;VOLNY
-PRECHOD;izba;chodba;ZAMKNUTY
-PRECHOD;chodba;izba;ZAMKNUTY
+PRECHOD;izba;chodba;ZAMKNUTY;kluc;Dvere sú zamknuté.
+PRECHOD;chodba;izba;ZAMKNUTY;kluc;Dvere sú zamknuté.
 PRECHOD;chodba;izba314;VOLNY
 PRECHOD;izba314;chodba;VOLNY
 PRECHOD;chodba;vratnica;VOLNY
 PRECHOD;vratnica;chodba;VOLNY
 PRECHOD;vratnica;von;PREDMET;karta;Bez kolejní karty ťa turniket nepustí.;Priložíš kartu k turniketu a prejdeš.
 POUZITIE;kluc;dvere;izba;ODOMKNI;izba;chodba;Odomkol si dvere.
-PREDMET;energetak;energeťák;Plechovka energeťáku, ešte studená.;izba;ANO
-PREDMET;kluc;kľúč;Malý kľúč od dverí izby 315.;kupelna;ANO
-PREDMET;dvere;dvere;Dvere na chodbu.;izba;NIE
-PREDMET;turniket;turniket;Turniket. Pustí len s kolejnou kartou.;vratnica;NIE
-PREDMET;karta;kolejní karta;Kolejná karta s tvojou fotkou.;-;ANO
+PREDMET;energetak;energeťák;Plechovka energeťáku, ešte studená.;izba;ANO;energeťák
+PREDMET;kluc;kľúč;Malý kľúč od dverí izby 315.;kupelna;ANO;kľúč
+PREDMET;dvere;dvere;Dvere na chodbu.;izba;NIE;dvere
+PREDMET;turniket;turniket;Turniket. Pustí len s kolejnou kartou.;vratnica;NIE;turniket
+PREDMET;karta;kolejní karta;Kolejná karta s tvojou fotkou.;-;ANO;kolejní kartu
 # POSTAVA;id;meno;lokalita;chce;odmena;textVymeny;kedyVetaPo;vetaPred;vetaPo
 # kedyVetaPo: VYMENA = po výměně, id předmětu = když ho hráč má u sebe
 POSTAVA;adam;Adam;izba314;energetak;karta;Adam si zobral energeťák. Dostal si kolejní kartu.;VYMENA;Kartu mám, ale bez energeťáku nevstanem. Prines mi ho.;Vďaka, veľa šťastia na skúške!

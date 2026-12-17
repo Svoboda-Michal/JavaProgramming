@@ -41,6 +41,7 @@ public class Svet {
         } else if (p[0].equals("PRECHOD")) {
             Prechod prechod = new Prechod(p[2], TypPrechodu.valueOf(p[3]));
             if (prechod.getTyp() == TypPrechodu.PREDMET) prechod.setPodmienka(p[4], p[5], p[6]);
+            if (prechod.getTyp() == TypPrechodu.ZAMKNUTY) prechod.setPodmienka(p[4], p[5], "");
             lokality.get(p[1]).pridajVychod(prechod);
         } else if (p[0].equals("TEXT")) {
             texty.put(p[1], p[2]);

@@ -73,12 +73,12 @@ public class Postavy {
         Postava postava = postavy.get(arg);
         if (postava == null || !postava.getLokalita().equals(kde)) return "Nikto taký tu nie je.";
         if (postava.getKedyVetaPo().equals("VYMENA") && postava.isPoVymene()) {
-            return postava.getMeno() + ": " + postava.getVetaPo();
+            return postava.getMeno() + ": „" + postava.getVetaPo() + "“";
         }
         if ("INVENTAR".equals(kdeJePredmet.get(postava.getKedyVetaPo()))) {
-            return postava.getMeno() + ": " + postava.getVetaPo();
+            return postava.getMeno() + ": „" + postava.getVetaPo() + "“";
         }
-        return postava.getMeno() + ": " + postava.getVetaPred();
+        return postava.getMeno() + ": „" + postava.getVetaPred() + "“";
     }
 
     /**
